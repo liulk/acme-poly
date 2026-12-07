@@ -52,7 +52,9 @@ you must save it for certificate revocation.
 This script supports EC (recommended) and RSA (deprecated) account
 keys.  Choose one of the following commands to create the account key:
 
-* EC P-256: `openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out account.pem`
+[2026]: https://letsencrypt.org/2026/12/03/crypto-algorithms
+
+* EC P-256 is [deprecated since 2026][2026].
 * EC P-384: `openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out account.pem`
 * EC P-521: `openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-521 -out account.pem`
 * RSA 4096: `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out account.pem`
@@ -77,10 +79,12 @@ already be created using one, possibly by a separate user on a
 different machine.  Assuming the server key has already been created
 by one of the following commands:
 
-* EC P-256: `openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out server.pem`
+* EC P-256 is [deprecated since 2026][2026].
 * EC P-384: `openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out server.pem`
-* EC P-521: `openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-521 -out server.pem`
+* EC P-521: [browsers dropped support in 2015][2015].
 * RSA 4096: `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out server.pem`
+
+[2015]: https://security.stackexchange.com/questions/100991/why-is-secp521r1-no-longer-supported-in-chrome-others
 
 For a single domain:
 
