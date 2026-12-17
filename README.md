@@ -1,5 +1,7 @@
 # acme-poly
 
+![Logo](acme_poly.svg)
+
 This is a not-so-tiny but still auditable script that you can throw on
 your server to issue and renew [Let's
 Encrypt](https://letsencrypt.org/) certificates. The only
